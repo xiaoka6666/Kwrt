@@ -85,7 +85,8 @@ jobs:
         haskell: true
         large-packages: true
         docker-images: true
-        swap-storage: true
+        # self-hosted runner: keep WSL swap (swapoff -a 会把 48G swap 关掉导致编译 OOM)
+        swap-storage: false
 
     - name: Initialization environment
       env:
