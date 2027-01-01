@@ -70,6 +70,8 @@ sed -i "s/tty\(0\|1\)::askfirst/tty\1::respawn/g" target/linux/*/base-files/etc/
 
 date=`date +%m.%d.%Y`
 sed -i -e "/\(# \)\?REVISION:=/c\REVISION:=$date" -e '/VERSION_CODE:=/c\VERSION_CODE:=$(REVISION)' include/version.mk
+# apk 的版本号后缀（~ 之后）只接受十六进制 commit hash，去掉 REVISION 里的点（01.01.2027 → 01012027）
+sed -i 's/$(PKG_RELEASE)~$(lastword $(subst -, ,$(REVISION)))/$(PKG_RELEASE)~$(subst .,,$(lastword $(subst -, ,$(REVISION))))/g' package/base-files/Makefile
 
 sed -i 's/option timeout 30/option timeout 180/g' package/system/rpcd/files/rpcd.config
 
