@@ -15,13 +15,6 @@ sed -i "s?git.openwrt.org/\(project\|feed\)?github.com/openwrt?g" feeds.conf.def
 ./scripts/feeds install -a -p kiddin9 -f
 ./scripts/feeds install -a
 
-# apk 拒绝重复的 -r 后缀：luci.mk 会拼成 $(PKG_VERSION)-r$(PKG_RELEASE)，而 luci-app-fan 的
-# PKG_VERSION 本身带 -r3（1.0.0-r3 + PKG_RELEASE:=1 -> 1.0.0-r3-r1，apk 报 version invalid）。
-# 把 -r3 拆到 PKG_RELEASE，版本仍为 1.0.0-r3。
-sed -i -E -e 's|^PKG_VERSION:=1\.0\.0-r3$|PKG_VERSION:=1.0.0|' \
-          -e 's|^PKG_RELEASE:=1$|PKG_RELEASE:=3|' \
-          package/feeds/kiddin9/luci-app-fan/Makefile
-
 sed --follow-symlinks -i "s#%C\"#%C by Kiddin'\"#" package/base-files/files/etc/os-release
 sed -i -e '$a /etc/bench.log' \
         -e '/\/etc\/profile/d' \
