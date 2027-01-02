@@ -23,3 +23,29 @@
 +		reg = <0x7600000 0x40000>;
  	};
  };
+--- a/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
++++ b/target/linux/mediatek/filogic/base-files/lib/upgrade/platform.sh
+@@ -333,10 +333,15 @@
+ 		;;
+-	xiaomi,mi-router-ax3000t|\
+-	xiaomi,mi-router-wr30u-stock|\
+-	xiaomi,redmi-router-ax6000-stock)
+-		CI_KERN_UBIPART=ubi_kernel
+-		CI_ROOT_UBIPART=ubi
+-		CI_DATA_UBIPART=ubi
+-		nand_do_upgrade "$1"
+-		;;
++	xiaomi,mi-router-ax3000t)
++		CI_KERN_UBIPART=ubi
++		CI_ROOT_UBIPART=ubi
++		CI_DATA_UBIPART=ubi
++		nand_do_upgrade "$1"
++		;;
++	xiaomi,mi-router-wr30u-stock|\
++	xiaomi,redmi-router-ax6000-stock)
++		CI_KERN_UBIPART=ubi_kernel
++		CI_ROOT_UBIPART=ubi
++		CI_DATA_UBIPART=ubi
++		nand_do_upgrade "$1"
++		;;
+ 	*)
